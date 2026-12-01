@@ -31,7 +31,17 @@ src/
     └── globals.css     Tailwind entry + design tokens
 ```
 
-Page-specific copy and arrays live inline in the page/component that consumes them. There is no central content module.
+Page-specific copy and arrays generally live inline in the page/component that consumes them. Case studies are stored as Markdown in `src/case-studies/`.
+
+## Case studies
+
+Add a Markdown file such as `src/case-studies/example.md` to publish a page at `/case-studies/example/`. The slug is the filename without `.md`, even for files in subfolders. Use unique filenames across the collection. The Markdown body contains the study, and its frontmatter uses the same fields as the Grid Sustain Solutions site:
+
+- `title` and `summary` (required strings): displayed on the page and used for its search and social metadata.
+- `thumbnail` (optional string): filename of an image in `public/images/`.
+- `projectDetails` (optional array): rows with a string `label`, a string `value`, and an optional boolean `highlight` to emphasise the value.
+
+Case studies are not linked from the homepage yet.
 
 ## Analytics
 

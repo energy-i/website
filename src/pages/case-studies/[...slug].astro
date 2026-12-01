@@ -1,0 +1,87 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const caseStudies = await getCollection("caseStudies");
+  return caseStudies.map((study) => ({
+    params: { slug: study.id },
+    props: { study },
+  }));
+}
+
+interface Props {
+  study: CollectionEntry<"caseStudies">;
+}
+
+const { study } = Astro.props;
+const { title, summary, thumbnail, projectDetails } = study.data;
+const { Content } = await render(study);
+---
+
+<BaseLayout title={`${title} | Energy-i`} description={summary}>
+  <Header />
+
+  <main>
+    <article class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <header class="border-b border-border pb-8">
+        <p class="text-sm font-semibold text-muted-foreground">Case study</p>
+        <h1 class="mt-3 text-3xl font-semibold sm:text-4xl">{title}</h1>
+        <p class="mt-4 text-lg text-muted-foreground">{summary}</p>
+      </header>
+
+      <div
+        class:list={[
+          "mt-10 grid items-start gap-10 lg:gap-12",
+          { "lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]": projectDetails?.length },
+        ]}
+      >
+        <div class="min-w-0">
+          {
+            thumbnail && (
+              <img
+                src={`/images/${thumbnail}`}
+                alt=""
+                width="1200"
+                height="675"
+                class="mb-8 aspect-video w-full rounded-lg object-cover"
+              />
+            )
+          }
+          <div
+            class="space-y-4 leading-relaxed wrap-anywhere [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mt-8 [&_h2]:text-2xl [&_h2]:font-semibold [&_h3]:mt-6 [&_h3]:text-xl [&_h3]:font-semibold [&_ol]:list-decimal [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:pl-6"
+          >
+            <Content />
+          </div>
+        </div>
+        {
+          projectDetails && projectDetails.length > 0 && (
+            <aside class="min-w-0">
+              <table class="w-full table-fixed border-collapse text-left text-sm leading-relaxed">
+                <caption class="pb-5 text-left text-xl font-semibold">
+                  Project details at a glance
+                </caption>
+                <tbody class="divide-y divide-border border-y border-border">
+                  {projectDetails.map(({ label, value, highlight }) => (
+                    <tr class="align-top odd:bg-muted/50">
+                      <th scope="row" class="w-2/5 p-3 font-semibold wrap-anywhere">
+                        {label}
+                      </th>
+                      <td class="p-3 wrap-anywhere">
+                        {highlight ? <strong>{value}</strong> : value}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </aside>
+          )
+        }
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+</BaseLayout>
