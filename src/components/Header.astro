@@ -1,7 +1,7 @@
 ---
 import { buttonVariants } from "@/components/ui/button";
 import MobileNavigation from "@/components/MobileNavigation";
-const BOOK_DEMO_URL = "https://calendar.app.google/kqNKoJ1XgP21c6py6";
+const BOOK_DEMO_URL = "https://calendar.app.google/jqJeY33gt752tbQc6";
 const SIGN_UP_URL = "https://my.energy-i.ai/sign-up";
 
 const navLinks = [
@@ -32,16 +32,14 @@ const navLinks = [
         </a>
       </div>
       <nav aria-label="Main navigation" class="hidden lg:flex space-x-8">
-        {
-          navLinks.map((link) => (
-            <a
-              href={link.href}
-              class="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors"
-            >
-              {link.label}
-            </a>
-          ))
-        }
+        {navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors"
+          >
+            {link.label}
+          </a>
+        ))}
       </nav>
       <div class="hidden lg:flex items-center gap-3">
         <a
